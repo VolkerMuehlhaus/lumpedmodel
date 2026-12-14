@@ -28,6 +28,14 @@ bulk silicon network and skin effect. Exports a SPICE or Spectre subcircuit.
 
 [<img src="./doc/rlgc_segments.png" width="500" />](./doc/rlgc_segments.png)
 
+## Any n-port, wideband model by vector fitting
+[vector_fit](./vector_fit)
+
+Rational fit of the whole frequency range with scikit-rf's vector fitting, for any number of ports, with passivity
+enforcement. Exports a SPICE subcircuit and the S-parameters of the model for comparison with the data.
+
+[<img src="./vector_fit/doc/vectorfit.png" width="500" />](./vector_fit/doc/vectorfit.png)
+
 ## Versions
 
 Each tool has its own version (`__version__` in the script, shown by `--version`), so the version
@@ -52,7 +60,8 @@ Python 3 with these libraries:
 pip install scikit-rf numpy scipy matplotlib packaging
 ```
 
-Tested with Python 3.13, scikit-rf 1.11.0, numpy 2.3.3, scipy 1.16.2, matplotlib 3.10.6.
+Tested with Python 3.13, scikit-rf 1.11.0 and 2.2.0, numpy 2.3.3, scipy 1.16.3, matplotlib 3.10.6.
+mim_from_s2p needs version 1.1 or newer with scikit-rf 2.x.
 vector_fit uses a different fit setting for scikit-rf older than 1.11.0.
 
 ## Related tools

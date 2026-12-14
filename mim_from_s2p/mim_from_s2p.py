@@ -16,7 +16,7 @@
 # extract simple pi model, single frequency exctration, not accurate for wideband use
 # data reader and extraction based on scikit-rf functionality
 
-__version__ = "1.0"
+__version__ = "1.1"
 
 import skrf as rf
 import math
@@ -63,8 +63,9 @@ f = freq.f
 
 # get a target frequency and low frequency for extraction
 f_low = max(f_target/20, 1e9)
-ftarget_index = rf.find_nearest_index(f, f_target)
-flow_index = rf.find_nearest_index(f, f_low)
+# rf.util.find_nearest_index: scikit-rf 2.x no longer has it at the top level (rf.find_nearest_index)
+ftarget_index = rf.util.find_nearest_index(f, f_target)
+flow_index = rf.util.find_nearest_index(f, f_low)
 
 omega = f*2*math.pi
 
